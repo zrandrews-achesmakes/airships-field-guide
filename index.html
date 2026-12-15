@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airships Field Guide · Recipes, piloting and ship planner</title>
+<meta name="description" content="Craft a Ship Helm and Lift Blocks, plan your fuel, and learn how to fly and land an airship in Minecraft Java 26.4.">
+<meta name="theme-color" content="#091622">
+<meta property="og:title" content="Airships Field Guide">
+<meta property="og:description" content="Both crafting recipes, flight controls, and a lift and fuel calculator for Minecraft Java 26.4.">
+<meta property="og:image" content="https://zrandrews-achesmakes.github.io/airships-field-guide/assets/sky.png">
+<link rel="icon" href="assets/airship.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/jersey10.woff2" crossorigin>
+<link rel="stylesheet" href="guide.css">
+<script defer src="guide.js"></script>
+</head>
+<body>
+<a class="skip" href="#recipes">Skip to recipes</a>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="assets/airship.svg" width="39" height="36" alt="">AIRSHIPS</a>
+<nav aria-label="Guide sections">
+<a href="#recipes" class="current">Recipes</a><a href="#skills">Piloting skills</a><a href="#controls">Controls</a><a href="#planner">Ship planner</a><a href="#help">Help</a>
+</nav>
+<a class="keeper" href="https://zrandrews-achesmakes.github.io/keeper-field-guide/">Keeper guide <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap">
+<div class="overline"><i></i> Minecraft Java <span>◆</span> Fabric 26.4</div>
+<h1>Airships <em>Field Guide</em></h1>
+<p>Build your first ship, take the helm and explore the skies.</p>
+<div class="searchbox">
+<div class="search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+<input type="search" id="search" aria-label="Search guide" placeholder="Find a recipe, item or flight control…" autocomplete="off" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list"><kbd>/</kbd></div>
+<div id="results" role="listbox" aria-label="Matches" hidden></div>
+</div>
+</div></div>
+<div class="wrap sections">
+<section id="recipes">
+<div class="heading"><h2>Crafting recipes</h2><span class="count">2 items</span><i></i><a href="#planner">Calculate<span class="wide"> materials</span> <span aria-hidden="true">→</span></a></div>
+<div id="cards"></div>
+<noscript>Use a crafting table. For a Ship Helm, place sticks in the top corners, a compass between two sticks in the middle and three logs on the bottom. For a Lift Block, place an iron ingot in each corner, phantom membranes above and below glowstone dust, and feathers on either side. Enable JavaScript for the illustrated grids and planner.</noscript>
+</section>
+<section id="skills">
+<div class="heading"><h2>Piloting skills</h2><i></i></div>
+<p class="intro">You can fly from your first build. Airships has no XP requirements, skill levels or unlockable talents.</p>
+<ol class="steps">
+<li id="build"><h3>Build a starter ship</h3><p>Lay down a 3 × 3 deck of planks on grass. Replace the center plank with a Lift Block and set the helm on top. That’s 10 blocks total, with room for 38 more.</p><p>Blocks join through shared faces, including above and below. Corners alone don’t count. Leave a gap between your deck and any dock or building.</p></li>
+<li id="launch"><h3>Fuel and launch</h3><p>Right-click the helm with coal to load one piece at a time. Switch to an empty hand and right-click again to take the wheel.</p><p>Watch the fuel and weight display. Hold <kbd>Space</kbd> until you clear the treetops, then look where you want to go and press <kbd>W</kbd>.</p></li>
+<li id="turn"><h3>Steer and turn</h3><p>Movement follows your view. Tap <kbd>Z</kbd> or <kbd>C</kbd> to rotate the ship a quarter turn. You can turn while moving and keep your current course.</p><p>Give the whole hull room to swing. A cliff, a tree or another ship can block a turn. Wait for the swing to finish before turning again.</p></li>
+<li id="land"><h3>Hover and land</h3><p>Release the movement keys and let the ship settle. Use <kbd>X</kbd> to come down over a clear spot. Press <kbd>G</kbd> to turn the ship back into placed blocks.</p><p>Use <kbd>Shift</kbd> to leave the wheel in flight. The ship coasts to a hover. Right-click its helm empty-handed to pilot again.</p></li>
+</ol>
+</section>
+<section id="controls">
+<div class="heading"><h2>Flight controls</h2><i></i></div>
+<div class="keys">
+<div><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></span>Fly relative to your view</div>
+<div><span><kbd>Space</kbd> / <kbd>X</kbd></span>Climb / descend</div>
+<div><span><kbd>Z</kbd> / <kbd>C</kbd></span>Turn 90° left / right</div>
+<div><span><kbd>G</kbd></span>Land and place blocks</div>
+<div><span><kbd>Shift</kbd></span>Leave the wheel</div>
+<div><span><kbd>Right-click</kbd></span>Use the helm or refuel</div>
+</div>
+<p class="note">These are the default keys. Change ship actions under Options → Controls → Airships. Movement, jump and dismount use your regular Minecraft bindings.</p>
+</section>
+<section id="planner">
+<div class="heading"><h2>Ship planner</h2><i></i></div>
+<div class="planner panel">
+<div class="inputs">
+<label for="weight">Total ship blocks</label>
+<p>Include the helm, Lift Blocks, deck and everything attached. Replace deck blocks with lifters to keep the total the same.</p>
+<div class="range"><input id="scale" aria-label="Total ship blocks slider" type="range" min="2" max="2048" value="300"><input type="number" min="2" max="2048" value="300" inputmode="numeric" id="weight"></div>
+<label for="coal">Coal in the helm</label>
+<div class="range"><input id="fuel" aria-label="Coal slider" type="range" min="0" max="64" value="8"><input type="number" min="0" max="64" value="8" inputmode="numeric" id="coal"></div>
+<p>Uses the mod defaults of 48 lift per block, 2,048 blocks per ship and a 64-coal tank. Server settings can vary.</p>
+</div>
+<div class="summary" aria-live="polite" aria-atomic="true" id="summary"></div>
+</div>
+</section>
+<section id="help">
+<div class="heading"><h2>Flight help</h2><i></i></div>
+<details id="lift"><summary>Why do I get “Not enough lift”?</summary><p>Each Lift Block supports 48 blocks, including itself. At 48 total blocks you need one, at 49 you need two. Replace a plank with a Lift Block or remove weight. If you attach more blocks, recalculate the new total.</p></details>
+<details id="stuck"><summary>Why is my ship too big or unable to launch?</summary><p>Trace every face touching your build. A fence or a plank can connect the whole dock. Detach it and try again. The default limit is 2,048 blocks. Remove any unmovable block named in the warning. Natural ground such as grass, stone, sand and dirt is ignored by default, as are liquids.</p></details>
+<details id="refuel"><summary>What can I use for fuel?</summary><p>Use furnace fuels such as coal, charcoal, sticks, blaze rods or lava buckets. Right-click the helm, even in flight. A lava bucket leaves an empty bucket. If the full burn value won’t fit, the helm refuses that item. Try a smaller fuel.</p><p>Coal adds 1,600 fuel. The default tank holds 102,400. Each moving tick costs 1 plus the ship’s block count divided by 256. Hovering still costs nothing.</p></details>
+<details id="empty"><summary>How do I land with an empty tank?</summary><p>With no fuel, you lose powered forward movement and climb. Hold <kbd>X</kbd> to descend, then press <kbd>G</kbd> to land. If the spot below is blocked, refuel at the helm before moving sideways.</p></details>
+<details id="clearance"><summary>What do the coordinates in “Can’t land” mean?</summary><p>They point to an obstructed block. The entire ship must fit into air or replaceable blocks. Check the underside and overhanging edges, move clear of other ships, then try <kbd>G</kbd> again.</p></details>
+<details id="cargo"><summary>Can friends and cargo travel with me?</summary><p>One player pilots. Other players can stand on the deck and ride along. Chests keep their contents through flight and landing. You can open chests, barrels, shulker boxes and ender chests in flight. Turning closes open storage screens.</p></details>
+<details id="workstations"><summary>Which blocks can I use in flight?</summary><p>Right-click hand-operated doors, trapdoors, fence gates, levers and buttons. You can open furnaces, blast furnaces, smokers, brewing stands, hoppers, dispensers and droppers.</p><p>You can also use crafting tables, stonecutters, looms, cartography tables, grindstones, smithing tables and anvils.</p></details>
+</section>
+</div></main>
+<footer><div class="wrap"><span>Airships 0.1.0 · Fabric 26.4</span><a href="https://github.com/zrandrews-achesmakes/minecraft-airships">Mod source ↗</a><a href="#top">Back to top ↑</a></div></footer>
+</body></html>
